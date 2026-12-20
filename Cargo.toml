@@ -1,0 +1,32 @@
+[package]
+name = "alice-walk"
+version = "1.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/minfaox3/ALICE-WALK"
+description = "ALICE 星時計のおさんぽ / an offline window-edge companion for Windows"
+
+[dependencies]
+tiny-skia = { version = "=0.11.4", default-features = false, features = ["std", "simd", "png-format"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = [
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm",
+    "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_Security",
+    "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Controls"
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[features]
+# Only for the short live test using the program's own windows.
+lab = []

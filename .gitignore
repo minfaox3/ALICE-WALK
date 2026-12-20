@@ -1,0 +1,19 @@
+# Cargo build outputs, test frames and release packages
+/target/
+/dist/
+/releases/
+*.pdb
+*.exe
+/lab.txt
+
+# Per-installation preferences
+/Data/
+
+# Local tools
+/.vs/
+/.idea/
+.vscode/
+.env
+Thumbs.db
+Desktop.ini
+.DS_Store
